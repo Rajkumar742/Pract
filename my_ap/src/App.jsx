@@ -4,29 +4,32 @@ import Signup from "./Signup";
 
 function App() {
   const [isLogin, setIsLogin] = useState(true);
-return (
-  <div className="  bg-gray-200">
-    
-    <div className="flex flex-col items-center gap-2"> {/* 👈 controls spacing */}
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gray-200">
       
-      {isLogin ? <Login /> : <Signup />}
+      {/* Container */}
+      <div className="flex flex-col items-center gap-1">
+        
+        {/* Form */}
+        {isLogin ? <Login /> : <Signup />}
 
-      <p className="text-sm">
-        {isLogin ? "Don't have an account?" : "Already have an account?"}
+        {/* Toggle Text */}
+        <p className="text-sm mt-1">
+          {isLogin ? "Don't have an account?" : "Already have an account?"}
 
-        <button
-          onClick={() => setIsLogin(!isLogin)}
-          className="text-blue-500 ml-1 font-semibold"
-        >
-          {isLogin ? "Sign Up" : "Login"}
-        </button>
-      </p>
+          <button
+            onClick={() => setIsLogin(!isLogin)}
+            className="text-blue-500 ml-1 font-semibold hover:underline"
+          >
+            {isLogin ? "Sign Up" : "Login"}
+          </button>
+        </p>
+
+      </div>
 
     </div>
-
-  </div>
-);
-  
+  );
 }
 
 export default App;
